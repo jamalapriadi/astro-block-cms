@@ -1,0 +1,19 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, getStringValue } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const content = getStringValue(data.html, data.content, block.content);
+
+if (!content) {
+  return;
+}
+---
+
+<div class="astro-block-cms-html my-6" set:html={content} />

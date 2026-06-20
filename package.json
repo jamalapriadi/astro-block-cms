@@ -1,0 +1,62 @@
+{
+  "name": "astro-block-cms",
+  "version": "0.1.0",
+  "description": "Reusable Astro integration and block renderer for CMS APIs with JSON blocks.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jamalapriadi/astro-block-cms.git"
+  },
+  "homepage": "https://github.com/jamalapriadi/astro-block-cms#readme",
+  "bugs": {
+    "url": "https://github.com/jamalapriadi/astro-block-cms/issues"
+  },
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./components/CmsPageRenderer.astro": "./src/components/CmsPageRenderer.astro",
+    "./components/BlockRenderer.astro": "./src/components/BlockRenderer.astro",
+    "./components/blocks/*": "./src/components/blocks/*"
+  },
+  "files": [
+    "dist",
+    "src/components",
+    "src/client",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "astro": ">=4.0.0 || >=5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "astro": "latest",
+    "typescript": "latest",
+    "tsup": "latest"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/client/index.ts --format esm --dts",
+    "dev": "astro dev --root playground",
+    "check": "astro check --root playground",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "astro",
+    "cms",
+    "block-editor",
+    "headless-cms",
+    "static-site",
+    "astro-integration",
+    "wysiwyg",
+    "rich-editor"
+  ]
+}

@@ -1,0 +1,46 @@
+---
+import type { CmsPage } from "../client/types";
+import BlockRenderer from "./BlockRenderer.astro";
+
+type Props = {
+  page: CmsPage | null;
+  showTitle?: boolean;
+  showFeaturedImage?: boolean;
+  class?: string;
+};
+
+const { page, showTitle = false, showFeaturedImage = false, class: className = "" } = Astro.props;
+
+if (!page) {
+  return;
+}
+
+const blocks = page.blocks || [];
+const hasBlocks = blocks.length > 0;
+const wrapperClass = `astro-block-cms mx-auto max-w-4xl ${className}`.trim();
+---
+
+<article class={wrapperClass}>
+  {showTitle && page.title && (
+    <h1 class="text-4xl font-bold tracking-tight my-8">{page.title}</h1>
+  )}
+
+  {showFeaturedImage && page.featured_image && (
+    <div class="my-8 rounded-xl overflow-hidden shadow-sm">
+      <img 
+        src={page.featured_image} 
+        alt={page.title || "Featured Image"} 
+        loading="lazy" 
+        class="w-full h-auto object-cover" 
+      />
+    </div>
+  )}
+
+  {hasBlocks ? (
+    <div class="astro-block-cms-content my-8">
+      <BlockRenderer blocks={blocks} />
+    </div>
+  ) : page.content ? (
+    <div class="astro-block-cms-content my-8 prose prose-neutral max-w-none" set:html={page.content} />
+  ) : null}
+</article>

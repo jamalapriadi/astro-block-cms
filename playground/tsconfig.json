@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "astro-block-cms": ["../src/index"],
+      "astro-block-cms/client": ["../src/client/index"],
+      "astro-block-cms/components/*": ["../src/components/*"]
+    }
+  }
+}

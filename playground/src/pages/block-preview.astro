@@ -1,0 +1,85 @@
+---
+import CmsPageRenderer from "astro-block-cms/components/CmsPageRenderer.astro";
+
+const mockPage = {
+  title: "Block Preview",
+  featured_image: "https://via.placeholder.com/800x400",
+  blocks: [
+    {
+      type: "heading",
+      data: { level: 2, text: "Heading Block" }
+    },
+    {
+      type: "paragraph",
+      data: { text: "This is a paragraph block demonstrating basic text rendering." }
+    },
+    {
+      type: "spacer",
+      data: { size: "md" }
+    },
+    {
+      type: "richEditor",
+      data: { content: "<h3>Rich Editor</h3><p>This block supports <strong>HTML formatting</strong> and is great for WYSIWYG content.</p>" }
+    },
+    {
+      type: "image",
+      data: { url: "https://via.placeholder.com/400x300", alt: "Placeholder Image", caption: "A placeholder image block" }
+    },
+    {
+      type: "button",
+      data: { label: "Click Me", url: "https://example.com", style: "primary", target: "_blank" }
+    },
+    {
+      type: "button",
+      data: { label: "Secondary Button", url: "https://example.com", style: "secondary" }
+    },
+    {
+      type: "quote",
+      data: { content: "This is a profound quote demonstrating the quote block.", author: "Author Name" }
+    },
+    {
+      type: "faq",
+      data: {
+        items: [
+          { question: "What is this?", answer: "This is a preview page." },
+          { question: "Does it support HTML in answers?", answer: "Yes, <strong>it certainly does</strong>." }
+        ]
+      }
+    },
+    {
+      type: "gallery",
+      data: {
+        images: [
+          { url: "https://via.placeholder.com/300x300", caption: "Image 1" },
+          { url: "https://via.placeholder.com/300x300", caption: "Image 2" },
+          { url: "https://via.placeholder.com/300x300", caption: "Image 3" }
+        ]
+      }
+    },
+    {
+      type: "html",
+      data: { html: "<div style='padding: 1rem; background: #e0f2fe; border-radius: 0.5rem;'>Raw HTML block</div>" }
+    },
+    {
+      type: "unknown_weird_block",
+      data: { message: "This should render as an unknown block warning in debug mode." }
+    }
+  ]
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Block Preview - astro-block-cms</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  </head>
+  <body>
+    <div class="p-8 bg-gray-50 min-h-screen">
+      <div class="bg-white p-8 rounded-xl shadow max-w-4xl mx-auto">
+        <CmsPageRenderer page={mockPage as any} showTitle={true} showFeaturedImage={true} />
+      </div>
+    </div>
+  </body>
+</html>

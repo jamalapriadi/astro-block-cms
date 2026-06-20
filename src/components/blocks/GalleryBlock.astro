@@ -1,0 +1,59 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, toAbsoluteUrl } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const images = Array.isArray(data.images) ? data.images : (Array.isArray(data.items) ? data.items : []);
+
+if (images.length === 0) {
+  return;
+}
+
+const normalizedImages = images.map(img => {
+  if (typeof img === 'string') {
+    return { url: toAbsoluteUrl(img), alt: "" };
+  }
+  
+  if (typeof img === 'object' && img !== null) {
+    let url = img.url || img.src || img.image;
+    if (url && typeof url === 'object') {
+       url = url.url || url.src || url.path;
+    }
+    return {
+      url: toAbsoluteUrl(url),
+      alt: img.alt || img.caption || "",
+      caption: img.caption
+    };
+  }
+  
+  return null;
+}).filter(Boolean);
+
+if (normalizedImages.length === 0) {
+  return;
+}
+---
+
+<div class="my-8 grid grid-cols-2 md:grid-cols-3 gap-4 astro-block-cms-gallery">
+  {normalizedImages.map(img => (
+    <figure class="m-0">
+      <img 
+        src={img.url} 
+        alt={img.alt} 
+        loading="lazy" 
+        class="w-full h-full object-cover rounded-lg aspect-square" 
+      />
+      {img.caption && (
+        <figcaption class="text-center text-xs text-gray-500 mt-1 truncate">
+          {img.caption}
+        </figcaption>
+      )}
+    </figure>
+  ))}
+</div>

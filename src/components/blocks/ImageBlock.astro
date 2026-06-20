@@ -1,0 +1,39 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, toAbsoluteUrl } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+let imageUrl = data.url || data.src || data.image;
+
+if (imageUrl && typeof imageUrl === 'object') {
+  imageUrl = imageUrl.url || imageUrl.src || imageUrl.path;
+}
+
+if (!imageUrl || typeof imageUrl !== 'string') {
+  return;
+}
+
+const absoluteUrl = toAbsoluteUrl(imageUrl);
+const altText = data.alt || data.caption || "";
+const caption = data.caption;
+---
+
+<figure class="my-6 astro-block-cms-image">
+  <img 
+    src={absoluteUrl} 
+    alt={altText} 
+    loading="lazy" 
+    class="w-full h-auto rounded-lg" 
+  />
+  {caption && (
+    <figcaption class="text-center text-sm text-gray-500 mt-2">
+      {caption}
+    </figcaption>
+  )}
+</figure>

@@ -1,0 +1,28 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, getStringValue } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const content = getStringValue(data.text, data.content, data.title, block.content);
+const level = data.level ? Number(data.level) : 2;
+
+if (!content) {
+  return;
+}
+
+const HeadingTag = `h${Math.min(Math.max(level, 1), 6)}` as any;
+
+let className = "font-bold tracking-tight my-4";
+if (level === 1) className = "text-4xl " + className;
+else if (level === 2) className = "text-3xl font-bold tracking-tight my-5";
+else if (level === 3) className = "text-2xl font-semibold my-4";
+else className = "text-xl font-semibold my-3";
+---
+
+<HeadingTag class={className}>{content}</HeadingTag>

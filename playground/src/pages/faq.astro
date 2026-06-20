@@ -1,0 +1,25 @@
+---
+import { getPageBySlug } from "astro-block-cms/client";
+import CmsPageRenderer from "astro-block-cms/components/CmsPageRenderer.astro";
+
+const page = await getPageBySlug("faq");
+
+if (!page) {
+  return Astro.redirect("/404");
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{page.title || "FAQ"}</title>
+    <!-- Add tailwind typography for testing if needed, though clean classes are used -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  </head>
+  <body>
+    <div class="p-8">
+      <CmsPageRenderer page={page} showTitle={true} />
+    </div>
+  </body>
+</html>

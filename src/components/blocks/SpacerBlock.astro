@@ -1,0 +1,33 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const size = data.size || data.height || "md";
+
+let style = "";
+let className = "w-full astro-block-cms-spacer";
+
+if (typeof size === "number") {
+  style = `height: ${size}px;`;
+} else if (size === "sm") {
+  className += " h-4";
+} else if (size === "md") {
+  className += " h-8";
+} else if (size === "lg") {
+  className += " h-12";
+} else if (size === "xl") {
+  className += " h-16";
+} else {
+  // fallback if string resembles px or rem
+  style = `height: ${size};`;
+}
+---
+
+<div class={className} style={style} aria-hidden="true"></div>

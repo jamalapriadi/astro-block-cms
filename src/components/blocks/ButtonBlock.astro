@@ -1,0 +1,35 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, getStringValue } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const label = getStringValue(data.label, data.text);
+const url = getStringValue(data.url, data.href);
+const target = data.target || "_self";
+const styleType = data.style || "primary";
+
+if (!label || !url) {
+  return;
+}
+
+const rel = target === "_blank" ? "noopener noreferrer" : undefined;
+
+let className = "inline-flex items-center rounded-lg px-5 py-3 font-medium transition-colors my-4";
+if (styleType === "primary") {
+  className += " bg-black text-white hover:bg-gray-800";
+} else if (styleType === "secondary") {
+  className += " border border-gray-300 bg-white text-black hover:bg-gray-50";
+} else {
+  className += " bg-gray-200 text-black hover:bg-gray-300";
+}
+---
+
+<a href={url} target={target} rel={rel} class={className}>
+  {label}
+</a>

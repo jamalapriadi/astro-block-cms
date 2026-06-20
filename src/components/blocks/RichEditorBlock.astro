@@ -1,0 +1,36 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, getStringValue, hasHtml } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const content = getStringValue(
+  data.content,
+  data.html,
+  data.value,
+  data.text,
+  data.body,
+  data.rich_text,
+  data.editor_content,
+  block.content
+);
+
+if (!content) {
+  return;
+}
+
+const isHtml = hasHtml(content);
+---
+
+{isHtml ? (
+  <div class="prose prose-neutral max-w-none my-6" set:html={content} />
+) : (
+  <div class="prose prose-neutral max-w-none my-6">
+    <p>{content}</p>
+  </div>
+)}

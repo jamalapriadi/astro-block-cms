@@ -1,0 +1,30 @@
+---
+import { getPostBySlug } from "astro-block-cms/client";
+import CmsPageRenderer from "astro-block-cms/components/CmsPageRenderer.astro";
+
+const { slug } = Astro.params;
+
+if (!slug) {
+  return Astro.redirect("/404");
+}
+
+const post = await getPostBySlug(slug);
+
+if (!post) {
+  return Astro.redirect("/404");
+}
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{post.title || slug}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  </head>
+  <body>
+    <div class="p-8">
+      <CmsPageRenderer page={post} showTitle={true} />
+    </div>
+  </body>
+</html>

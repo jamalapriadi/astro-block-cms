@@ -1,0 +1,43 @@
+---
+import type { CmsBlock } from "../client/types";
+import { resolveBlockType } from "../client/blocks";
+
+import HeadingBlock from "./blocks/HeadingBlock.astro";
+import ParagraphBlock from "./blocks/ParagraphBlock.astro";
+import ImageBlock from "./blocks/ImageBlock.astro";
+import ButtonBlock from "./blocks/ButtonBlock.astro";
+import HtmlBlock from "./blocks/HtmlBlock.astro";
+import RichEditorBlock from "./blocks/RichEditorBlock.astro";
+import QuoteBlock from "./blocks/QuoteBlock.astro";
+import GalleryBlock from "./blocks/GalleryBlock.astro";
+import FaqBlock from "./blocks/FaqBlock.astro";
+import SpacerBlock from "./blocks/SpacerBlock.astro";
+import UnknownBlock from "./blocks/UnknownBlock.astro";
+
+type Props = {
+  blocks?: CmsBlock[];
+};
+
+const { blocks = [] } = Astro.props;
+
+if (!blocks || blocks.length === 0) {
+  return;
+}
+---
+
+{blocks.map((block) => {
+  const blockType = resolveBlockType(block.type || block.name || block.block_type || block.component);
+  
+  if (blockType === "heading") return <HeadingBlock block={block} />;
+  if (blockType === "paragraph") return <ParagraphBlock block={block} />;
+  if (blockType === "image") return <ImageBlock block={block} />;
+  if (blockType === "button") return <ButtonBlock block={block} />;
+  if (blockType === "html") return <HtmlBlock block={block} />;
+  if (blockType === "richEditor") return <RichEditorBlock block={block} />;
+  if (blockType === "quote") return <QuoteBlock block={block} />;
+  if (blockType === "gallery") return <GalleryBlock block={block} />;
+  if (blockType === "faq") return <FaqBlock block={block} />;
+  if (blockType === "spacer") return <SpacerBlock block={block} />;
+  
+  return <UnknownBlock block={block} />;
+})}

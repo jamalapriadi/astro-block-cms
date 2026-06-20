@@ -1,0 +1,50 @@
+---
+import type { CmsBlock } from "../../client/types";
+import { getBlockData, hasHtml } from "../../client/utils";
+
+type Props = {
+  block: CmsBlock;
+};
+
+const { block } = Astro.props;
+const data = getBlockData(block);
+
+const items = Array.isArray(data.items) ? data.items : 
+              (Array.isArray(data.faqs) ? data.faqs : 
+              (Array.isArray(data.questions) ? data.questions : []));
+
+if (items.length === 0) {
+  return;
+}
+---
+
+<div class="my-8 space-y-4 astro-block-cms-faq">
+  {items.map((item: any) => {
+    const question = item.question || item.title;
+    const answer = item.answer || item.content;
+    
+    if (!question || !answer) return null;
+    
+    const isHtml = hasHtml(answer);
+    
+    return (
+      <details class="group rounded-lg border border-gray-200 bg-white p-4 shadow-sm open:bg-gray-50">
+        <summary class="flex cursor-pointer items-center justify-between font-medium text-gray-900">
+          {question}
+          <span class="ml-4 flex-shrink-0 text-gray-500 group-open:rotate-180 transition-transform duration-200">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </summary>
+        <div class="mt-4 text-gray-600">
+          {isHtml ? (
+            <div class="prose prose-sm prose-neutral max-w-none" set:html={answer} />
+          ) : (
+            <p>{answer}</p>
+          )}
+        </div>
+      </details>
+    );
+  })}
+</div>
