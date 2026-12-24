@@ -1,5 +1,10 @@
 # astro-block-cms
 
+![Astro](https://img.shields.io/badge/Astro-4%20%7C%205-BC52EE?style=flat-square&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Zero Client JS](https://img.shields.io/badge/Client_JS-Zero-0EA5E9?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+
 Reusable Astro integration and block renderer for headless CMS APIs with JSON blocks.
 
 This library allows you to easily integrate any CMS that provides JSON-based block content (e.g., from a WYSIWYG editor or Block Editor) into your Astro project. It handles data fetching, data normalization, and rendering blocks as clean Astro components without requiring client-side JavaScript.
@@ -240,5 +245,12 @@ Compile the TypeScript and client source files:
 npm run build
 ```
 
+## Related Ecosystem
+
+- [laravel-cms-starter-pack](https://github.com/jamalapriadi/laravel-cms-starter-pack) — Laravel 13 CMS Starter Pack with block-based page builder
+- [laravel-inertia-block-editor](https://github.com/jamalapriadi/laravel-inertia-block-editor) — Reusable Laravel + Inertia + React block editor package
+- [laravel-dynamic-content-builder](https://github.com/jamalapriadi/laravel-dynamic-content-builder) — Dynamic content types & custom fields builder for Laravel
+
 ## License
-MIT
+
+This project is open-sourced under the [MIT License](LICENSE).
