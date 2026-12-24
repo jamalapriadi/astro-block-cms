@@ -1,5 +1,7 @@
 # astro-block-cms
 
+[![CI](https://github.com/jamalapriadi/astro-block-cms/actions/workflows/ci.yml/badge.svg)](https://github.com/jamalapriadi/astro-block-cms/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jamalapriadi/astro-block-cms?style=flat-square)](https://github.com/jamalapriadi/astro-block-cms/releases)
 ![Astro](https://img.shields.io/badge/Astro-4%20%7C%205-BC52EE?style=flat-square&logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Zero Client JS](https://img.shields.io/badge/Client_JS-Zero-0EA5E9?style=flat-square)
